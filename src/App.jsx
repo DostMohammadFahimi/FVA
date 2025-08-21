@@ -5,6 +5,7 @@ import Customize from "./Pages/Customize";
 import SignIn from "./Pages/SignIn.jsx";
 import SignUp from "./Pages/SignUp.jsx";
 import Home from "./Pages/Home.jsx";
+import Customize2 from "./Pages/Customize2.jsx";
 const App = () => {
   // eslint-disable-next-line no-unused-vars
   const { userData, setUserData } = useContext(userDataContext);
@@ -31,6 +32,10 @@ const App = () => {
       <Route
         path="/customize"
         element={userData ? <Customize /> : <Navigate to={"/signin"} />}
+      />
+      <Route
+        path="/customize2"
+        element={userData ? <Customize2 /> : <Navigate to={"/signin"} />}
       />
     </Routes>
   );
