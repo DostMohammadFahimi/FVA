@@ -8,7 +8,8 @@ import { userDataContext } from "../context/UserContext";
 const SignUp = () => {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-  const { serverUrl } = useContext(userDataContext);
+  // eslint-disable-next-line no-unused-vars
+  const { serverUrl ,userData, setUserData} = useContext(userDataContext);
   const [name, setName] = useState("");
   const [email, setEmial] = useState("");
   const [password, setPassword] = useState("");
@@ -29,10 +30,13 @@ const SignUp = () => {
         },
         { withCredentials: true }
       );
-      console.log(result.data);
+      setUserData(result.data)
+      navigate("/customize")
       setLoading(false);
     } catch (error) {
       console.log(error);
+      setUserData(null)
+      setLoading(false);   
       setErr(error.response.data.message);
     }
   };

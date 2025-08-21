@@ -8,16 +8,17 @@ import { userDataContext } from "../context/UserContext";
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-  const { serverUrl } = useContext(userDataContext);
+  // eslint-disable-next-line no-unused-vars
+  const { serverUrl, userData, setUserData } = useContext(userDataContext);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading,setLoading]=useState(false);
+  const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
 
   const handleSignIn = async (e) => {
     e.preventDefault();
-    setErr('')
-    setLoading(true)
+    setErr("");
+    setLoading(true);
     try {
       let result = await axios.post(
         `${serverUrl}/api/auth/signin`,
@@ -27,10 +28,13 @@ const SignIn = () => {
         },
         { withCredentials: true }
       );
-      console.log(result.data);
-      setLoading(false)
+      setUserData(result.data);
+      navigate('/')
+      setLoading(false);
     } catch (error) {
       console.log(error);
+      setUserData(null)
+      setLoading(false);
       setErr(error.response.data.message);
     }
   };
@@ -51,7 +55,6 @@ const SignIn = () => {
             Virtual Assistant
           </span>
         </h1>
-
 
         {/* Email */}
         <input
@@ -86,10 +89,13 @@ const SignIn = () => {
           )}
         </div>
         {err.length > 0 && <p className="text-red-500 text-[17px]">*{err}</p>}
-        
+
         {/* Submit Button */}
-        <button className="w-full h-[55px] bg-gradient-to-r from-blue-500 to-cyan-400 text-white text-lg font-semibold rounded-full shadow-lg hover:shadow-cyan-500/50 hover:scale-[1.02] transition-all duration-300" disabled={loading}>
-          {loading?"loading...":"Sign In"}
+        <button
+          className="w-full h-[55px] bg-gradient-to-r from-blue-500 to-cyan-400 text-white text-lg font-semibold rounded-full shadow-lg hover:shadow-cyan-500/50 hover:scale-[1.02] transition-all duration-300"
+          disabled={loading}
+        >
+          {loading ? "loading..." : "Sign In"}
         </button>
 
         {/* Link */}
